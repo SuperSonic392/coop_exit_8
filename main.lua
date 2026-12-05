@@ -10,6 +10,7 @@ local transition_timer = 0
 local looping = false
 
 gGlobalSyncTable.exitNum = 0
+gServerSettings.playerInteractions = PLAYER_INTERACTIONS_NONE
 
 smlua_text_utils_course_acts_replace(COURSE_BOB, "1  Castle Grounds", "1", "2", "3", "4", "5", "6")
 smlua_text_utils_course_acts_replace(COURSE_WF, "2  Castle Grounds", "1", "2", "3", "4", "5", "6")
@@ -19,7 +20,7 @@ function proceed_loop(goingForward)
         goingForward = not goingForward
     end
     debug_log((goingForward and ("proceeding to exit " .. tostring(gGlobalSyncTable.exitNum + 1)) or "back to exit 0"))
-    if(gNetworkPlayers[0].globalIndex == 0) then
+    if(gNetworkPlayers[0].globalIndex == get_authority_global_id()) then
         gGlobalSyncTable.exitNum = goingForward and (gGlobalSyncTable.exitNum + 1) or 0
     end
     transition_timer = 50
@@ -45,8 +46,10 @@ hook_event(HOOK_UPDATE,
             end
 
             if(transition_timer == 26) then -- every player selects a differen anomaly... Todo: Anything else! (While still maintaining Mirage support because that would be cool)
-                gGlobalSyncTable.currentAnomaly = select_random_anomaly()
-                debug_log("selected new anomaly")
+                if(gNetworkPlayers[0].globalIndex == get_authority_global_id()) then
+                    gGlobalSyncTable.currentAnomaly = select_random_anomaly()
+                    debug_log("selected new anomaly")
+                end
             end
 
             if(transition_timer <= 0) then

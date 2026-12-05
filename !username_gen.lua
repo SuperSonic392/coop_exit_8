@@ -1,8 +1,5 @@
--- generates usernames that are just good enough for the obfuscation to take care of the rest
--- used for chat echos
-
--- edit: it's used for chat spam here. 
 -- this script is from my cursed server's mod, HyperCat's Toolbox Indev. 
+-- used by Chat Spam / an_lobby-takeover.lua
 
 local star_character = ""
 
@@ -10,7 +7,6 @@ local star_character = ""
 local characters = {
     "Mario", -- surprisingly normal name among Coop DX players
     "Player", -- default name, gotta have this one
-    "Netski", -- the funny Deltarune foxes
     "HyperCat", -- me
 }
 
@@ -24,18 +20,18 @@ local suffixes = {"64", "1"} -- todo: same
 -- I finally decided to comment this function because it has come to my attention that some of my mods are so fucked up and weird, that people feel the need to examine them. 
 function generate_random_username(charCount)
     -- because of this function's use of random_float, it messes with SM64's RNG. Not that it matters. 
-    if(random_float() > 0.99) then
+    if(random_float() <= 0.01) then
         return characters[math.random(1, #characters)]
     end
 
-    local use_underscores = random_float() > 0.8 -- 20% chance to use snake_case instead of CamelCase for the username. 
+    local use_underscores = random_float() <= 0.2 -- 20% chance to use snake_case instead of PascalCase for the username. 
 
-    local has_stars = random_float() > 0.7 -- 30% chance to have the stars surrounding the name
+    local has_stars = random_float() <= 0.3 -- 30% chance to have the stars surrounding the name
 
     local returnMSG = ""
 
     -- 50% chance of a prefix
-    if(random_float() > 0.5) then
+    if(random_float() <= 0.5) then
         returnMSG = returnMSG .. prefixes[math.random(1, #prefixes)]
     end
 
@@ -46,19 +42,19 @@ function generate_random_username(charCount)
             char = vowels[math.random(1, #vowels)]
         else
             char = consonants[math.random(1, #consonants)]
-            if(math.random() > 0.9) then
+            if(math.random() <= 0.1) then
                 char = use_underscores and ("_" .. char)  or string.upper(char)
             end
         end
 
-        if(i == 1 and not use_underscores) then -- capitalize the first letter of a CamelCase name
+        if(i == 1 and not use_underscores) then -- capitalize the first letter of a PascalCase name
             char = string.upper(char)
         end
         returnMSG = returnMSG .. char
     end
 
     -- 50% chance of a suffix
-    if(random_float() > 0.5) then
+    if(random_float() <= 0.5) then
         returnMSG = returnMSG .. suffixes[math.random(1, #suffixes)]
     end
 

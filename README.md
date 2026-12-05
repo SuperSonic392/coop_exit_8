@@ -12,6 +12,5 @@ If you want to help implement them, I hope I've made it easy enough to do so.
 
 # Todo: 
 - Either fix the bug in Coop DX that prevents me from spawning him in, or completely reimplement Yoshi. 
-- Add scrolling textures to the custom version of Castle Grounds. 
 - Split the custom version of Castle Grounds into pieces that can be manipulated and modified by the mod. 
 - MORE ANOMALY IDEAS!
